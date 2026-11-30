@@ -254,3 +254,23 @@ body.lb-open { overflow: hidden; }
 .has-video .video-set { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 22px; gap: 18px; }
 .has-video .clip video { max-height: 460px; object-fit: contain; }
 @media (max-width: 600px) { .has-video .video-set { grid-template-columns: 1fr; } .has-video .clip video { max-height: 520px; } }
+
+/* ===== Home: About Me as one continuous piece ===== */
+.about { padding-bottom: 8px; }
+.about h2 { margin: 0.6em 0 0.7em; }
+.about p { font-size: 1.06rem; line-height: 1.8; color: var(--ink-2); margin: 0 0 1.2em; }
+.about p strong { color: var(--ink); }
+.insight-list { list-style: none; counter-reset: ki; margin: 0.4em 0 1.6em; padding: 0; }
+.insight-list li { counter-increment: ki; position: relative; padding: 0 0 0 58px; margin: 0 0 1.4em; }
+.insight-list li::before { content: counter(ki, decimal-leading-zero); position: absolute; left: 0; top: -0.12em; font: 600 1.9rem/1 var(--serif); color: var(--accent); }
+.insight-list li p { margin: 0 0 0.35em; }
+.insight-go { font-size: 0.88rem; font-weight: 600; text-decoration: none; }
+.insight-go:hover { text-decoration: underline; }
+.continue { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 2.2em 0 0; padding-top: 1.6em; border-top: 1px solid var(--line); }
+.text-link { font-weight: 600; text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+@media (max-width: 860px) {
+  .about p { font-size: 1rem; }
+  .insight-list li { padding-left: 46px; }
+  .insight-list li::before { font-size: 1.6rem; }
+}

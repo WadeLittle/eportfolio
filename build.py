@@ -269,23 +269,24 @@ def build():
     # About Me
     about = doc_blocks(SRC / "About Me.docx")
     paras = [b for b in about if b[0] != "li"]
-    intro_end = next(i for i, b in enumerate(about) if re.sub(r"<[^>]+>", "", b[1]).startswith("My key insights"))
-    intro_html = render_blocks(about[:intro_end])
-    closing_html = render_blocks([b for b in about[intro_end + 1:] if b[0] != "li"])
-    bullets = [re.sub(r"<[^>]+>", "", b[1]).strip() for b in about if b[0] == "li"]
-    cards = ""
-    for ki, text in zip(INSIGHTS, bullets):
-        # The bullet opens with the insight statement; the card shows the rest of the bullet verbatim.
-        lead = ki["title"].rstrip(".") + "."
-        rest = text[len(lead):].strip() if text.startswith(lead) else text
-        cards += f"""<a class="ki-card" href="{ki['slug']}.html">
-  <span class="ki-num">{ki['n']:02d}</span>
-  <h3>{esc(lead)}</h3>
-  <p>{esc(rest)}</p>
-  <ul class="ki-tags"><li class="wtc">{esc(ki['wtc_short'])}</li><li class="btc">{esc(ki['btc_short'])}</li></ul>
-  <span class="ki-go">Read Key Insight {ki['n']} →</span>
-</a>"""
-    lb_title = next((s for k, s in doc_blocks(SRC / "Leadership-section.docx") if k == "title"), "Leadership").replace("Leadership: ", "")
+    # One continuous piece: the About Me text in order, with the key insights as a linked list inside it.
+    flow, li_i, in_list = [], 0, False
+    for kind, s in about:
+        if kind == "li":
+            if not in_list:
+                flow.append('<ol class="insight-list">'); in_list = True
+            ki = INSIGHTS[li_i] if li_i < len(INSIGHTS) else None
+            li_i += 1
+            link = (f'<a class="insight-go" href="{ki["slug"]}.html">Read Key Insight {ki["n"]} '
+                    f'<span aria-hidden="true">→</span></a>') if ki else ""
+            flow.append(f"<li><p>{s}</p>{link}</li>")
+            continue
+        if in_list:
+            flow.append("</ol>"); in_list = False
+        flow.append(render_blocks([(kind, s)]))
+    if in_list:
+        flow.append("</ol>")
+    flow_html = "\n".join(flow)
     body = f"""<section class="hero">
   <div class="hero-text">
     <p class="eyebrow">Graduation with Leadership Distinction · Research Pathway</p>
@@ -301,22 +302,14 @@ def build():
     <img src="assets/headshot.jpg" alt="Portrait of Wade Little" onerror="this.replaceWith(Object.assign(document.createElement('div'),{{className:'headshot-ph',textContent:'WL'}}))">
   </figure>
 </section>
-<section class="prose about">
+<article class="prose about">
 <h2>About Me</h2>
-{intro_html}
-</section>
-<section class="band">
-  <div class="band-inner">
-    <h2 class="section-title">My Key Insights</h2>
-    <div class="ki-grid">{cards}</div>
-  </div>
-</section>
-<section class="lead-teaser">
-  <p class="eyebrow">Leadership</p>
-  <h2>{esc(lb_title)}</h2>
-  <div class="prose-in">{closing_html}</div>
-  <p class="next"><a class="button" href="leadership.html">Read my Leadership plan →</a></p>
-</section>"""
+{flow_html}
+<nav class="continue" aria-label="Continue reading">
+  <a class="button" href="insight-1.html">Start with Key Insight 1 →</a>
+  <a class="text-link" href="leadership.html">Or jump to my Leadership plan →</a>
+</nav>
+</article>"""
     (HERE / "index.html").write_text(page("index.html", "About Me", body))
 
     # Key insights
