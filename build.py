@@ -134,6 +134,10 @@ def render_blocks(blocks):
     return "\n".join(out)
 
 
+import hashlib as _h
+ASSET_V = _h.md5((HERE / "style.css").read_bytes() + (HERE / "viewer.js").read_bytes()).hexdigest()[:8]
+
+
 def page(filename, title, body, desc="Graduation with Leadership Distinction ePortfolio of Wade Little, Research pathway, University of South Carolina."):
     cur = ' aria-current="page"'
     nav = "".join(
@@ -149,8 +153,8 @@ def page(filename, title, body, desc="Graduation with Leadership Distinction ePo
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%2373000a%27/%3E%3Ctext x=%2732%27 y=%2741%27 font-family=%27Georgia%27 font-size=%2726%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3EWL%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
-<script src="viewer.js" defer></script>
+<link rel="stylesheet" href="style.css?v={ASSET_V}">
+<script src="viewer.js?v={ASSET_V}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
