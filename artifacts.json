@@ -3,11 +3,13 @@
     "id": "ki1-wtc",
     "insight": 1,
     "type": "WTC",
-    "title": "CSCE 145/146 object-oriented programming project",
-    "file": "",
+    "title": "CSCE 145 Lab 9 Report: Inheritance with a vehicle fleet",
+    "file": "assets/artifacts/ki1-csce145-lab9.pdf",
     "link": "",
     "image": "",
-    "description": ""
+    "description": "",
+    "meta": "Fall 2023 · Java lab: a Vehicle parent class with Car and Truck subclasses",
+    "alt": "CSCE 145 Lab 9 report answers on inheritance"
   },
   {
     "id": "ki1-btc",

@@ -219,7 +219,8 @@ def artifact_card(a, compact=False):
     pages = gallery(a)
     link, file = a.get("link"), a.get("file")
     quote = a.get("quote")
-    pending = not (link or file or pages or quote)
+    videos = a.get("videos") or []
+    pending = not (link or file or pages or quote or videos)
     links = []
     if link:
         links.append(f'<a class="art-link" href="{esc(link)}" target="_blank" rel="noopener">{esc(a.get("link_label", "Open link"))} ↗</a>')
@@ -231,7 +232,14 @@ def artifact_card(a, compact=False):
     body = f'<p class="art-desc">{esc(desc)}</p>' if desc else ''
     look = f'<p class="art-look"><strong>Look at:</strong> {esc(a["look_at"])}</p>' if a.get("look_at") else ""
     meta = f'<p class="art-meta">{esc(a["meta"])}</p>' if a.get("meta") else ""
-    if quote:
+    if videos:
+        clips = "".join(
+            f'<figure class="clip"><video controls playsinline preload="metadata"'
+            f'{(" poster=" + chr(34) + esc(v["poster"]) + chr(34)) if v.get("poster") else ""}>'
+            f'<source src="{esc(v["src"])}" type="video/mp4"></video>'
+            f'<figcaption>{esc(v.get("label", ""))}</figcaption></figure>' for v in videos)
+        media = f'<div class="video-set n{len(videos)}">{clips}</div>'
+    elif quote:
         paras = "".join(f"<p>{esc(q)}</p>" for q in quote)
         if compact:
             paras = f"<p>{esc(quote[0])}</p>"
@@ -256,7 +264,7 @@ def artifact_card(a, compact=False):
 def build():
     artifacts = json.loads((HERE / "artifacts.json").read_text())
     # Only publish artifacts that have something to show; empty slots stay in artifacts.json for later.
-    artifacts = [a for a in artifacts if any(a.get(k) for k in ("link", "file", "image", "images", "quote"))]
+    artifacts = [a for a in artifacts if any(a.get(k) for k in ("link", "file", "image", "images", "quote", "videos"))]
 
     # About Me
     about = doc_blocks(SRC / "About Me.docx")
