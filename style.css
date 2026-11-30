@@ -249,3 +249,8 @@ body.lb-open { overflow: hidden; }
 .clip figcaption { color: #eee; font-size: 0.8rem; font-weight: 600; text-align: center; }
 .compact .video-set { height: 230px; overflow: hidden; }
 .compact .clip video { max-height: 170px; }
+.artifact.feature.has-video { grid-template-columns: 1fr; }
+.artifact.feature.has-video .art-body { border-left: 0; border-top: 3px solid var(--accent); }
+.has-video .video-set { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 22px; gap: 18px; }
+.has-video .clip video { max-height: 460px; object-fit: contain; }
+@media (max-width: 600px) { .has-video .video-set { grid-template-columns: 1fr; } .has-video .clip video { max-height: 520px; } }

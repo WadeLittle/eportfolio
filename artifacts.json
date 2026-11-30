@@ -49,11 +49,29 @@
     "id": "ki2-wtc",
     "insight": 2,
     "type": "WTC",
-    "title": "MKTG 457 final sales pitch videos (30-second and 45-second versions)",
+    "title": "MKTG 457 sales pitch videos: three attempts across the semester",
     "file": "",
     "link": "",
     "image": "",
-    "description": ""
+    "description": "",
+    "meta": "Recorded Aug 25, Oct 8, and Nov 19, 2026",
+    "videos": [
+      {
+        "src": "assets/artifacts/ki2-pitch/1-aug25.mp4",
+        "poster": "assets/artifacts/ki2-pitch/1-aug25.jpg",
+        "label": "Aug 25 · 31 sec"
+      },
+      {
+        "src": "assets/artifacts/ki2-pitch/2-oct08.mp4",
+        "poster": "assets/artifacts/ki2-pitch/2-oct08.jpg",
+        "label": "Oct 8 · 44 sec"
+      },
+      {
+        "src": "assets/artifacts/ki2-pitch/3-nov19.mp4",
+        "poster": "assets/artifacts/ki2-pitch/3-nov19.jpg",
+        "label": "Nov 19 · 55 sec"
+      }
+    ]
   },
   {
     "id": "ki2-btc",

@@ -248,7 +248,7 @@ def artifact_card(a, compact=False):
         media = viewer(a, pages)
     else:
         media = '<div class="viewer empty"><span>Artifact coming soon</span></div>'
-    cls = f"artifact {a['type'].lower()}{' is-pending' if pending else ''}{' compact' if compact else ' feature'}"
+    cls = f"artifact {a['type'].lower()}{' is-pending' if pending else ''}{' compact' if compact else ' feature'}{' has-video' if videos else ''}"
     return f"""<article class="{cls}" id="{esc(a['id'])}">
   {media}
   <div class="art-body">
