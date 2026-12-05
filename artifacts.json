@@ -7,7 +7,7 @@
     "file": "assets/artifacts/ki1-csce145-lab9.pdf",
     "link": "",
     "image": "",
-    "description": "",
+    "description": "This was a report for some code that I wrote for CSCE145. This was a prime example where we learned about abstraction through inheritance where a Car and Truck are subclasses of a vehicle. Same with reusability, by making classes where the same data object and functionality can be used multiple times.",
     "meta": "Fall 2023 · Java lab: a Vehicle parent class with Car and Truck subclasses",
     "alt": "CSCE 145 Lab 9 report answers on inheritance"
   },
@@ -18,7 +18,7 @@
     "title": "Supervisor feedback from my Deutsche Bank team lead",
     "file": "",
     "link": "",
-    "description": "",
+    "description": "This was an end of internship message after I thanked him for his support throughout the summer. This is some feedback that supports my time at Deutsche Bank and attention to detail.",
     "meta": "Sumit Bahl, Team Lead, Deutsche Bank · Microsoft Teams message, August 2026 (transcribed)",
     "quote": [
       "Thank you for the kind note. It was a pleasure having you on the team this summer. … [Y]ou brought a great attitude, strong curiosity, and a willingness to jump into new challenges from day one. Another thing I liked about you was consistently asking thoughtful questions, taking ownership of your work, and you made meaningful contributions to the team.",
@@ -35,7 +35,7 @@
     "file": "",
     "link": "https://twistedwhisksc.com",
     "image": "",
-    "description": "",
+    "description": "This is an example of a website that I made while working with Palmetto Advisors.",
     "meta": "Live client site for a Lexington, SC bakery · Home, gallery, and menu pages",
     "images": [
       "assets/artifacts/ki1-twisted-whisk/1-home.jpg",
@@ -53,7 +53,7 @@
     "file": "",
     "link": "",
     "image": "",
-    "description": "",
+    "description": "This was one of the main deliverables in my class, and you can see how I applied a framework to my speeches and continued to grow throughout the semester.",
     "meta": "Recorded Aug 25, Oct 8, and Nov 19, 2026",
     "videos": [
       {
@@ -91,7 +91,7 @@
     "file": "",
     "link": "",
     "image": "",
-    "description": "",
+    "description": "This was the first time I was able to showcase my practice in a competition. I was tasked with selling Microsoft 365 and used the CASHU process in this competition. An objection I handled from the very beginning was that the buyer had no time.",
     "meta": "CSIET · Objective: upsell Microsoft E5 to a manufacturing company · Photo + results slides",
     "images": [
       "assets/artifacts/ki2-microsoft/1-winners-photo.jpg",
@@ -108,34 +108,22 @@
     "file": "assets/artifacts/ki3-csce201-quiz4.pdf",
     "link": "",
     "image": "assets/artifacts/ki3-csce201-quiz4.jpg",
-    "description": "",
+    "description": "This is an example of a quiz from my CSCE201 class where I was tested on basic cryptographic primitives like symmetric and asymmetric encryption.",
     "alt": "Graded CSCE 201 Quiz 4 showing a 5 out of 5 score on cipher and key-exchange questions",
     "meta": "Submitted 2/16/2025 · Graded quiz, 3 pages"
-  },
-  {
-    "id": "ki3-btc",
-    "insight": 3,
-    "type": "BTC",
-    "title": "Published paper (IEEE SATC 2026): A Scalable and Privacy-Preserving Sealed-Bid Auction Framework for IoT Data Marketplaces",
-    "file": "",
-    "link": "https://doi.org/10.1109/SATC69565.2026.11542244",
-    "image": "assets/artifacts/ki3-paper-title.jpg",
-    "description": "",
-    "alt": "Title slide of the paper by Hassan Mahmoud, Wade Little, Mahmoud Nabil Mahmoud, and Ahmad Alsharif",
-    "link_label": "Read on IEEE Xplore",
-    "meta": "IEEE SATC 2026 · Co-author with Hassan Mahmoud, Mahmoud Nabil Mahmoud, and Ahmad Alsharif"
   },
   {
     "id": "ki3-btc2",
     "insight": 3,
     "type": "BTC",
-    "title": "Solo conference presentation, Houston, TX (slides + photo)",
+    "title": "Published paper and solo conference presentation, Houston, TX (IEEE SATC 2026)",
     "file": "assets/artifacts/ki3-conference-slides.pdf",
-    "link": "",
+    "link": "https://doi.org/10.1109/SATC69565.2026.11542244",
     "image": "assets/artifacts/ki3-conference-photo.jpg",
-    "description": "",
+    "description": "This was the paper and presentation that I presented at the conference in Houston where I applied my knowledge from the summer and practiced to gain confidence and present the presentation to fellow researchers.",
     "alt": "Wade Little presenting the auction framework research to a conference audience in Houston",
     "gallery_includes_image": true,
-    "meta": "Conference photo + 20 presentation slides"
+    "meta": "Co-authored with Hassan Mahmoud, Mahmoud Nabil Mahmoud, and Ahmad Alsharif · Conference photo + 20 presentation slides",
+    "link_label": "Read on IEEE Xplore"
   }
 ]
